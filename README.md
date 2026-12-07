@@ -1,51 +1,29 @@
 # Fantastic Moments
 
-Repo for recording the fantastic moments of ugly teens.
+A small photo timeline built with Next.js and deployed to GitHub Pages.
 
-## Prerequisites
+## Add a moment
 
-- Be familiar with basic Markdown syntax
-- Ability to use basic Git operations
+Put the image under `moments/`, then add one item to `moments.yml`:
 
-## How To Use
-
-`moments` folder is used to store images and corresponding Markdown files containing extra details of the images.
-
-1. Create a folder under `moments` folder. e.g. `never-stop-learning`.
-2. Put image into the folder just created. e.g. `never_stop_learning.jpg`
-3. Create a `README.md` file for the image, recording extra image information. Use a [YAML frontmatter](https://daily-dev-tips.com/posts/what-exactly-is-frontmatter/) block to do this. e.g.
-
-```md
----
-title: "学到晕厥"
-date: "2015-06-15"
-description: "一些描述信息"
-tags: "dtc,电力拖动,电力拖动控制系统,电拖"
----
-
-![never_stop_learning.jpg](./never_stop_learning.jpg)
+```yaml
+- title: Moment title
+  date: "2026-12-08"
+  description: Optional description
+  tags: [optional, tags]
+  images:
+    - moments/folder/photo.jpg
 ```
 
-And you can even put multiple images into one folder and reference them in the `README.md`.
+One moment can contain multiple image paths. `title`, `date`, and at least one image are required.
 
-```md
----
-title: "学到晕厥"
----
-
-![image-1.jpg](./image-1.jpg)
-![image-2.jpg](./image-2.jpg)
-```
-
-Normally, each image should have its own folder and `README.md`, making it easier to orgnize, and the file stucture should be like this
+## Local development
 
 ```bash
-.
-├── README.md
-└── moments
-    └── never-stop-learning
-        ├── README.md
-        └── never_stop_learning.jpg
+npm install
+npm run dev
 ```
 
-Then go and upload your fantastic moments.
+Dependencies are installed from `https://registry.npmjs.org` via `.npmrc`.
+
+Pushing to `dev` runs `.github/workflows/deploy.yml` and publishes the static export to GitHub Pages.
